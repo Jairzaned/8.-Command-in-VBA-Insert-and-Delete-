@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Excel Sheets with VBA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .code-block { font-family: 'Fira Code', monospace; background-color: #1e293b; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; position: relative; }
+        .vba-keyword { color: #818cf8; }
+        .vba-string { color: #34d399; }
+        .vba-comment { color: #94a3b8; font-style: italic; }
+        
+        .sheet-box { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .active-sheet { border: 2px solid #10b981; background-color: #ecfdf5; }
+        
+        .tab-btn.active { border-bottom: 3px solid #3b82f6; color: #3b82f6; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="bg-white rounded-2xl shadow-sm p-6 mb-8 border border-slate-200">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="bg-green-100 p-3 rounded-lg text-green-600 text-2xl">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800 uppercase tracking-tight">Mastering Excel Sheets with VBA</h1>
+                    <p class="text-slate-500">Your first steps from manual clicks to professional automation</p>
+                </div>
+            </div>
+            
+            <nav class="flex gap-6 border-b border-slate-100">
+                <button onclick="switchTab('workspace')" id="tab-workspace" class="tab-btn active pb-3 font-semibold text-slate-600 transition-colors">1. Workspace Setup</button>
+                <button onclick="switchTab('creating')" id="tab-creating" class="tab-btn pb-3 font-semibold text-slate-600 transition-colors">2. Creating Sheets</button>
+                <button onclick="switchTab('deleting')" id="tab-deleting" class="tab-btn pb-3 font-semibold text-slate-600 transition-colors">3. Safe Deletion</button>
+            </nav>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Content Column -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Section 1: Workspace -->
+                <section id="content-workspace" class="section-content bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-tools text-blue-500"></i> Setting Up Your VBA Workspace
+                    </h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Before you can write code, you need a place to put it. This is where the VBA Editor and a "Module" come in.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex gap-4 p-4 bg-slate-50 rounded-xl">
+                            <div class="font-bold text-blue-600">01</div>
+                            <div>
+                                <h3 class="font-semibold text-slate-800">Accessing the Editor</h3>
+                                <p class="text-sm text-slate-500">Navigate to the <b>Developer</b> tab and click <b>Visual Basic</b>.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 bg-slate-50 rounded-xl">
+                            <div class="font-bold text-blue-600">02</div>
+                            <div>
+                                <h3 class="font-semibold text-slate-800">The Module</h3>
+                                <p class="text-sm text-slate-500">Click <b>Insert > Module</b>. Think of this as a text file for your commands.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 bg-slate-50 rounded-xl">
+                            <div class="font-bold text-blue-600">03</div>
+                            <div>
+                                <h3 class="font-semibold text-slate-800">The Structure</h3>
+                                <p class="text-sm text-slate-500">Every macro begins with <code>Sub Name()</code> and ends with <code>End Sub</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Creating -->
+                <section id="content-creating" class="section-content hidden bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-plus-circle text-green-500"></i> Creating New Worksheets
+                    </h2>
+                    <p class="text-slate-600 mb-6">Use <code>Sheets.Add</code> with parameters to control exactly where new sheets appear.</p>
+                    
+                    <div class="code-block mb-6">
+                        <span class="vba-keyword">Sub</span> CreateSheets()<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-comment">' Add sheet to the left (Default)</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Sheets.Add<br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-comment">' Add after specific sheet</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Sheets.Add After:=Sheets(<span class="vba-string">"Sheet1"</span>)<br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-comment">' Smartest Way: Add to the very end</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Sheets.Add After:=Sheets(Sheets.Count)<br>
+                        <span class="vba-keyword">End Sub</span>
+                    </div>
+
+                    <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl">
+                        <p class="text-sm text-amber-800 font-medium">Why use Sheets.Count?</p>
+                        <p class="text-xs text-amber-700 mt-1">Hardcoding "Sheet2" is risky. Using <code>Sheets.Count</code> dynamically finds the last sheet, preventing errors if sheets are renamed.</p>
+                    </div>
+                </section>
+
+                <!-- Section 3: Deleting -->
+                <section id="content-deleting" class="section-content hidden bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-trash-alt text-red-500"></i> Safe & Efficient Deletion
+                    </h2>
+                    <p class="text-slate-600 mb-4">Avoid annoying pop-ups and indexing errors with these professional patterns.</p>
+                    
+                    <div class="code-block mb-6">
+                        <span class="vba-keyword">Sub</span> SafeDelete()<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-comment">' 1. Stop the "Permanent Delete" warning</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Application.DisplayAlerts = <span class="vba-keyword">False</span><br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-comment">' 2. Delete the target sheet</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Sheets(<span class="vba-string">"TempData"</span>).Delete<br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-comment">' 3. Turn alerts back on</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Application.DisplayAlerts = <span class="vba-keyword">True</span><br>
+                        <span class="vba-keyword">End Sub</span>
+                    </div>
+
+                    <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                        <h4 class="font-bold text-indigo-900 mb-2">The Golden Rule of Deleting Collections</h4>
+                        <p class="text-sm text-indigo-800 leading-relaxed italic">
+                            "You must loop backward (Step -1) when deleting items. If you loop forward, Excel re-indexes the collection, causing your loop to skip items."
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Visualizer Column -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-8 space-y-6">
+                    <!-- Interactive Visualizer -->
+                    <div class="bg-slate-800 rounded-2xl p-6 text-white shadow-xl">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">VBA Execution Visualizer</h3>
+                        
+                        <div class="bg-slate-900 rounded-lg p-4 mb-6 min-h-[120px] flex items-end gap-2 overflow-x-auto border border-slate-700" id="excel-mockup">
+                            <!-- Sheets will appear here -->
+                            <div class="sheet-box active-sheet px-3 py-1 rounded text-xs font-bold text-slate-700 whitespace-nowrap">Sheet1</div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button onclick="vizAddSheet('left')" class="w-full text-left bg-slate-700 hover:bg-slate-600 p-3 rounded-lg text-sm transition-colors flex justify-between items-center group">
+                                <span>Sheets.Add (Before)</span>
+                                <i class="fas fa-plus text-green-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+                            <button onclick="vizAddSheet('right')" class="w-full text-left bg-slate-700 hover:bg-slate-600 p-3 rounded-lg text-sm transition-colors flex justify-between items-center group">
+                                <span>Sheets.Add (After Last)</span>
+                                <i class="fas fa-plus text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+                            <button onclick="vizDeleteSheet()" class="w-full text-left bg-red-900/30 hover:bg-red-900/50 p-3 rounded-lg text-sm text-red-200 transition-colors flex justify-between items-center group">
+                                <span>Sheets("Current").Delete</span>
+                                <i class="fas fa-times text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-slate-700">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                <span class="text-xs text-slate-400 font-mono">DEBUG CONSOLE</span>
+                            </div>
+                            <div id="console-output" class="text-[10px] font-mono text-slate-500 overflow-hidden h-12">
+                                Waiting for command...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Quiz -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-slate-800 mb-4">Quick Test</h3>
+                        <p class="text-sm text-slate-600 mb-4">Which parameter ensures a sheet is added to the right?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false)" class="w-full text-left p-2 text-sm border border-slate-200 rounded-lg hover:bg-slate-50">.Before</button>
+                            <button onclick="checkAnswer(this, true)" class="w-full text-left p-2 text-sm border border-slate-200 rounded-lg hover:bg-slate-50">.After</button>
+                            <button onclick="checkAnswer(this, false)" class="w-full text-left p-2 text-sm border border-slate-200 rounded-lg hover:bg-slate-50">.Count</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-12 text-center text-slate-400 text-sm pb-8">
+            <p>© 2024 Excel Automation Guide • Practice makes perfect code.</p>
+        </footer>
+    </div>
+
+    <script>
+        let sheetCounter = 1;
+        let activeSheetIndex = 0;
+
+        function switchTab(tabId) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.section-content').forEach(section => section.classList.add('hidden'));
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+        }
+
+        function logConsole(msg) {
+            const consoleBox = document.getElementById('console-output');
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+            consoleBox.innerHTML = `[${time}] ${msg}<br>` + consoleBox.innerHTML;
+        }
+
+        function vizAddSheet(position) {
+            const container = document.getElementById('excel-mockup');
+            sheetCounter++;
+            const newSheet = document.createElement('div');
+            newSheet.className = 'sheet-box bg-slate-200 px-3 py-1 rounded text-xs font-bold text-slate-700 whitespace-nowrap opacity-0 transform translate-y-2';
+            newSheet.innerText = 'Sheet' + sheetCounter;
+
+            if (position === 'left') {
+                container.prepend(newSheet);
+                logConsole(`Sheets.Add Before:=Sheets(1)`);
+            } else {
+                container.appendChild(newSheet);
+                logConsole(`Sheets.Add After:=Sheets(Sheets.Count)`);
+            }
+
+            // Trigger animation
+            setTimeout(() => {
+                newSheet.classList.remove('opacity-0', 'translate-y-2');
+                updateActiveState(newSheet);
+            }, 50);
+        }
+
+        function vizDeleteSheet() {
+            const container = document.getElementById('excel-mockup');
+            const sheets = container.children;
+            if (sheets.length <= 1) {
+                logConsole('Error: Workbook must contain at least one visible sheet.');
+                return;
+            }
+
+            const target = sheets[0]; // Logic: delete first sheet for visualization
+            target.classList.add('opacity-0', 'scale-75');
+            logConsole('Sheets(1).Delete executed.');
+            
+            setTimeout(() => {
+                target.remove();
+            }, 300);
+        }
+
+        function updateActiveState(el) {
+            document.querySelectorAll('.sheet-box').forEach(s => s.classList.remove('active-sheet', 'bg-white'));
+            el.classList.add('active-sheet');
+        }
+
+        function checkAnswer(btn, isCorrect) {
+            if (isCorrect) {
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                btn.innerHTML += ' <i class="fas fa-check ml-2"></i>';
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                btn.innerHTML += ' <i class="fas fa-times ml-2"></i>';
+            }
+            // Disable all buttons in that section
+            btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+        }
+
+        // Initialize with one sheet active
+        window.onload = () => {
+            logConsole("System Ready. VBA Editor Initialized.");
+        };
+    </script>
+</body>
+</html>
